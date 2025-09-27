@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cozy Corner Cafe</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure custom colors and font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'coffee-dark': '#4A2B20',
+                        'coffee-light': '#F5E6CC',
+                        'coffee-accent': '#B88B4A',
+                        'coffee-cream': '#FAF0E6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for aesthetic enhancements */
+        .shadow-coffee {
+            box-shadow: 0 10px 15px -3px rgba(74, 43, 32, 0.3), 0 4px 6px -2px rgba(74, 43, 32, 0.15);
+        }
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        .interactive-tab {
+            transition: all 0.3s ease;
+        }
+        .interactive-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-coffee-cream font-sans text-coffee-dark scroll-smooth">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-10 bg-coffee-dark shadow-coffee">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-coffee-light tracking-wider">
+                Corner Cafe
+            </a>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#menu" class="text-coffee-light hover:text-coffee-accent transition duration-300">Menu</a>
+                <a href="#about" class="text-coffee-light hover:text-coffee-accent transition duration-300">About</a>
+                <a href="#feedback" class="text-coffee-light hover:text-coffee-accent transition duration-300">Feedback</a>
+                <a href="#contact" class="text-coffee-light hover:text-coffee-accent transition duration-300">Contact</a>
+            </div>
+            <!-- Mobile Menu Button (Placeholder for functionality) -->
+            <button class="md:hidden text-coffee-light focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-96 md:h-[500px] flex items-center justify-center bg-cover bg-center"
+        style="background-image: url('https://placehold.co/1200x500/B88B4A/4A2B20?text=Coffee+%26+Comfort');">
+        <div class="absolute inset-0 bg-coffee-dark opacity-50"></div>
+        <div class="relative z-10 text-center p-6 rounded-xl bg-black bg-opacity-30">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-4 leading-tight">
+                Your Daily Dose of Comfort
+            </h1>
+            <p class="text-xl text-coffee-light font-medium">
+                Sustainably sourced coffee and freshly baked goods every morning.
+            </p>
+            <a href="#menu" class="mt-8 inline-block px-8 py-3 bg-coffee-accent text-coffee-dark font-bold rounded-full text-lg hover:bg-opacity-90 transition shadow-lg">
+                View Our Menu
+            </a>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 text-coffee-dark">
+            Our Delicious Offerings
+        </h2>
+
+        <!-- Menu Tabs (Categories) -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12" id="menu-tabs">
+            <!-- Tabs will be generated here by JS -->
+        </div>
+
+        <!-- Menu Items List -->
+        <div id="menu-list" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Menu items will be rendered here by JS -->
+        </div>
+    </section>
+
+    <!-- About Section (Simple) -->
+    <section id="about" class="bg-coffee-dark text-coffee-light py-16 md:py-24">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">Our Story</h2>
+            <p class="text-lg mb-4">
+                Founded in 2023, The Cozy Corner Cafe was built on a passion for quality ingredients and community. We believe the best conversations happen over the best cup of coffee. That's why we meticulously select our beans and bake everything from scratch daily.
+            </p>
+            <p class="text-lg">
+                Come, stay a while, and let us be the highlight of your day.
+            </p>
+        </div>
+    </section>
+
+    <!-- Feedback Section (Form) -->
+    <section id="feedback" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 text-coffee-dark">
+            Share Your Feedback
+        </h2>
+
+        <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-coffee">
+            <form id="feedback-form" class="space-y-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                    <input type="text" id="name" name="name" required
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-coffee-accent focus:border-coffee-accent">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="email" name="email" required
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-coffee-accent focus:border-coffee-accent">
+                </div>
+                <div>
+                    <label for="rating" class="block text-sm font-medium text-gray-700 mb-1">Overall Rating (1-5)</label>
+                    <select id="rating" name="rating" required
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-coffee-accent focus:border-coffee-accent appearance-none">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Good</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="1">1 - Poor</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Your Message</label>
+                    <textarea id="message" name="message" rows="4" required
+                        class="w-full p-3 border border-gray-300 rounded-lg focus:ring-coffee-accent focus:border-coffee-accent"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 bg-coffee-accent text-coffee-dark font-bold rounded-lg hover:bg-opacity-90 transition duration-300 shadow-md">
+                    Submit Feedback
+                </button>
+            </form>
+            <div id="feedback-message" class="mt-4 text-center p-3 text-lg hidden rounded-lg" role="alert"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-coffee-dark text-coffee-light py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <!-- Contact Info -->
+            <div>
+                <h4 class="text-xl font-semibold mb-3 border-b border-coffee-accent inline-block pb-1">Visit Us</h4>
+                <p>123 Coffee Lane, Flavor Town, CA 90210</p>
+                <p>Mon - Fri: 7:00 AM - 6:00 PM</p>
+                <p>Sat - Sun: 8:00 AM - 5:00 PM</p>
+            </div>
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-xl font-semibold mb-3 border-b border-coffee-accent inline-block pb-1">Contact</h4>
+                <p>Phone: (555) 555-COFE</p>
+                <p>Email: <a href="mailto:info@cozycorner.com" class="hover:text-coffee-accent">info@cozycorner.com</a></p>
+            </div>
+            <!-- Social Media -->
+            <div>
+                <h4 class="text-xl font-semibold mb-3 border-b border-coffee-accent inline-block pb-1">Follow Us</h4>
+                <div class="flex justify-center md:justify-start space-x-4 mt-2">
+                    <!-- Placeholder icons (using text for simplicity, typically SVGs are used) -->
+                    <a href="#" class="text-2xl hover:text-coffee-accent transition duration-300" aria-label="Facebook">📘</a>
+                    <a href="#" class="text-2xl hover:text-coffee-accent transition duration-300" aria-label="Instagram">📸</a>
+                    <a href="#" class="text-2xl hover:text-coffee-accent transition duration-300" aria-label="Twitter">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 text-center border-t border-coffee-accent pt-6">
+            <p>&copy; 2025 The Cozy Corner Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Data
+        const menuItems = [
+            { category: 'coffee', name: 'Espresso', price: '3.00', description: 'Strong, concentrated, perfectly roasted shot.' },
+            { category: 'coffee', name: 'Latte', price: '4.50', description: 'Rich espresso with steamed milk and a thin layer of foam.' },
+            { category: 'coffee', name: 'Cappuccino', price: '4.50', description: 'Equal parts espresso, steamed milk, and foamed milk.' },
+            { category: 'coffee', name: 'Americano', price: '3.50', description: 'Espresso shots topped with hot water.' },
+            { category: 'pastries', name: 'Croissant', price: '3.00', description: 'Flaky, buttery, and baked fresh daily.' },
+            { category: 'pastries', name: 'Blueberry Muffin', price: '3.50', description: 'Moist muffin packed with fresh blueberries.' },
+            { category: 'pastries', name: 'Cinnamon Roll', price: '4.00', description: 'Warm, gooey, and covered in cream cheese icing.' },
+            { category: 'sandwiches', name: 'Turkey Pesto Panini', price: '9.00', description: 'Turkey, pesto, provolone on grilled sourdough.' },
+            { category: 'sandwiches', name: 'Veggie Wrap', price: '8.50', description: 'Hummus, cucumber, carrots, and greens in a whole wheat wrap.' },
+            { category: 'sandwiches', name: 'Breakfast Croissant', price: '7.00', description: 'Egg, cheddar, and bacon on a fresh croissant.' },
+        ];
+
+        // Get unique categories and format them for display
+        const categories = [...new Set(menuItems.map(item => item.category))];
+        const formattedCategories = ['all', ...categories];
+
+        // Global state for currently active category
+        let activeCategory = 'all';
+
+        /**
+         * Renders the menu category tabs.
+         */
+        function renderMenuTabs() {
+            const tabsContainer = document.getElementById('menu-tabs');
+            tabsContainer.innerHTML = formattedCategories.map(category => {
+                // Convert category string to title case for display
+                const displayCategory = category.charAt(0).toUpperCase() + category.slice(1);
+                const isActive = category === activeCategory ? 'bg-coffee-dark text-coffee-light shadow-md' : 'bg-white text-coffee-dark hover:bg-coffee-cream';
+
+                return `
+                    <button data-category="${category}"
+                            class="interactive-tab px-6 py-3 rounded-full font-semibold transition duration-200 border-2 border-coffee-dark ${isActive}"
+                            onclick="filterMenu('${category}')">
+                        ${displayCategory}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Renders the menu items based on the active category filter.
+         */
+        function renderMenuItems() {
+            const listContainer = document.getElementById('menu-list');
+            const filteredItems = menuItems.filter(item => activeCategory === 'all' || item.category === activeCategory);
+
+            if (filteredItems.length === 0) {
+                listContainer.innerHTML = '<p class="text-center md:col-span-2 text-xl text-gray-500">No items found in this category.</p>';
+                return;
+            }
+
+            listContainer.innerHTML = filteredItems.map(item => `
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-coffee-accent interactive-tab">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold text-coffee-dark">${item.name}</h3>
+                        <span class="text-2xl font-extrabold text-coffee-accent">$${item.price}</span>
+                    </div>
+                    <p class="text-gray-600">${item.description}</p>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Sets the active category and re-renders both tabs and items.
+         * @param {string} category - The category to filter by.
+         */
+        function filterMenu(category) {
+            activeCategory = category;
+            renderMenuTabs();
+            renderMenuItems();
+        }
+
+        /**
+         * Handles the feedback form submission.
+         * @param {Event} event - The form submission event.
+         */
+        function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const messageBox = document.getElementById('feedback-message');
+
+            // Collect form data (for display purposes, no real backend connection here)
+            const formData = new FormData(form);
+            const name = formData.get('name');
+            const rating = formData.get('rating');
+
+            // Simple Success Message UI
+            messageBox.textContent = `Thank you, ${name}! Your ${rating}-star feedback has been submitted. We appreciate your input!`;
+            messageBox.className = 'mt-4 text-center p-3 text-lg rounded-lg bg-green-100 text-green-700 block';
+            
+            // Clear the form after a successful "submission"
+            form.reset();
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 5000);
+        }
+
+        // Initialize the page once the window is fully loaded
+        window.onload = function() {
+            // 1. Setup Menu
+            renderMenuTabs();
+            renderMenuItems();
+
+            // 2. Setup Form Listener
+            const feedbackForm = document.getElementById('feedback-form');
+            feedbackForm.addEventListener('submit', handleFeedbackSubmit);
+        };
+
+    </script>
+</body>
+</html>
